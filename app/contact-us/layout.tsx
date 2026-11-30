@@ -52,14 +52,18 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ContactLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getServerLocale();
   const dict = getDictionary(locale);
-  const canonicalUrl = `${SITE_URL}/contact-us`;
+  const isId = locale === 'id';
+  const homeUrl = isId ? `${SITE_URL}/id` : `${SITE_URL}/`;
+  const canonicalUrl = isId
+    ? `${SITE_URL}/id/contact-us`
+    : `${SITE_URL}/contact-us`;
   const contactSchema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@id': `${canonicalUrl}#breadcrumb`,
         ...buildBreadcrumbJsonLd([
-          { name: dict.common.home, url: `${SITE_URL}/` },
+          { name: dict.common.home, url: homeUrl },
           { name: dict.seo.contactUsTitle, url: canonicalUrl },
         ]),
       },

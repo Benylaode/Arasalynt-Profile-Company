@@ -11,7 +11,7 @@ import Testimonials from '@/components/sections/Testimonials/Testimonials';
 import BeyondExpectations from '@/components/sections/BeyondExpectations/BeyondExpectations';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_NAME, SITE_URL } from '@/lib/constants';
-import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, getSiteNavigationItems } from '@/lib/seo';
 import { getServerLocale, buildLocalizedAlternates } from '@/lib/i18n/server';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 
@@ -70,6 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const locale = await getServerLocale();
   const dict = getDictionary(locale);
+  const sitelinkItems = getSiteNavigationItems(locale);
 
   const homeUrl = locale === 'id' ? `${SITE_URL}/id` : `${SITE_URL}/`;
   const homeSchema = {
@@ -92,6 +93,30 @@ export default async function Home() {
   return (
     <main>
       <JsonLd id="home-webpage-schema" data={homeSchema} />
+
+      {/* Accessible Semantic Sitelinks Navigation (Crawlable by Googlebot without altering visual UI) */}
+      <section aria-labelledby="arsalynk-brand-overview" className="sr-only">
+        <div>
+          <h2 id="arsalynk-brand-overview">
+            {dict.seo.homeTitle}
+          </h2>
+          <p>{dict.seo.homeDescription}</p>
+          <nav aria-label="Explore Arsalynk Sitelinks">
+            {sitelinkItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                itemProp="url"
+                itemScope
+                itemType="https://schema.org/SiteNavigationElement"
+              >
+                <span itemProp="name">{item.name}</span>
+                <p itemProp="description">{item.description}</p>
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
 
       <HeroSection />
       <ClientLogoBar />

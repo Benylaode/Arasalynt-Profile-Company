@@ -13,10 +13,10 @@ export const DICTIONARIES = {
       closeModal: 'Close modal',
     },
     seo: {
-      defaultTitle: 'Arsalynk | Enterprise IT Infrastructure & Software Engineering',
+      defaultTitle: 'Arsalynk — Enterprise Software & IT Infrastructure',
       defaultDescription:
         'Premier enterprise technology partner specializing in custom software engineering, IoT telemetry, AI data orchestration, and scalable digital infrastructure.',
-      homeTitle: 'Arsalynk | Enterprise IT Infrastructure & Software Engineering',
+      homeTitle: 'Arsalynk — Enterprise Software & IT Infrastructure',
       homeDescription:
         'Premier enterprise technology partner specializing in custom software engineering, IoT telemetry, AI data orchestration, and scalable digital infrastructure.',
       aboutUs: {
@@ -1312,10 +1312,10 @@ export const DICTIONARIES = {
       closeModal: 'Tutup jendela',
     },
     seo: {
-      defaultTitle: 'Arsalynk | Infrastruktur TI Enterprise & Rekayasa Perangkat Lunak',
+      defaultTitle: 'Arsalynk — Solusi Teknologi Enterprise & Software House',
       defaultDescription:
         'Mitra teknologi enterprise terkemuka yang berfokus pada rekayasa perangkat lunak kustom, telemetri IoT, orkestrasi data AI, dan infrastruktur digital berskala tinggi.',
-      homeTitle: 'Arsalynk | Infrastruktur TI Enterprise & Rekayasa Perangkat Lunak',
+      homeTitle: 'Arsalynk — Solusi Teknologi Enterprise & Software House',
       homeDescription:
         'Mitra teknologi enterprise terkemuka yang berfokus pada rekayasa perangkat lunak kustom, telemetri IoT, orkestrasi data AI, dan infrastruktur digital berskala tinggi.',
       aboutUs: {
@@ -1369,7 +1369,7 @@ export const DICTIONARIES = {
         'Bagikan umpan balik proyek dan testimoni Anda bersama tim rekayasa dan delivery Arsalynk.',
       pages: {
         '/': {
-          title: 'Arsalynk | Infrastruktur TI Enterprise & Rekayasa Perangkat Lunak',
+          title: 'Arsalynk — Solusi Teknologi Enterprise & Software House',
           description:
             'Mitra teknologi enterprise terkemuka yang berfokus pada rekayasa perangkat lunak kustom, telemetri IoT, orkestrasi data AI, dan infrastruktur digital berskala tinggi.',
         },

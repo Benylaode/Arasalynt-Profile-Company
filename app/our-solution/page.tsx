@@ -35,7 +35,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function OurSolutionPage() {
   const locale = await getServerLocale();
   const { services } = getLocalizedOurSolutionData(locale);
-  const canonicalUrl = `${SITE_URL}/our-solution`;
+  const isId = locale === 'id';
+  const homeUrl = isId ? `${SITE_URL}/id` : `${SITE_URL}/`;
+  const canonicalUrl = isId
+    ? `${SITE_URL}/id/our-solution`
+    : `${SITE_URL}/our-solution`;
   const solutionSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -43,8 +47,8 @@ export default async function OurSolutionPage() {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: locale === 'id' ? 'Beranda' : 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: locale === 'id' ? 'Solusi Kami' : 'Our Solution', item: canonicalUrl },
+          { '@type': 'ListItem', position: 1, name: isId ? 'Beranda' : 'Home', item: homeUrl },
+          { '@type': 'ListItem', position: 2, name: isId ? 'Solusi Kami' : 'Our Solution', item: canonicalUrl },
         ],
       },
       {

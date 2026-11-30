@@ -1,5 +1,6 @@
 import { SITE_NAME, SITE_URL } from '@/lib/constants';
 import { BRAND } from '@/lib/seo/brand';
+import { SOLUTION_SERVICES } from '@/lib/our-solution.data';
 import type { Locale } from '@/lib/i18n/config';
 
 /**
@@ -136,11 +137,10 @@ export function buildSiteNavigationElementJsonLd(locale?: Locale) {
  */
 export function buildWebSiteJsonLd(locale?: Locale) {
   const items = getSiteNavigationItems(locale);
-  const homeUrl = locale === 'id' ? `${SITE_URL}/id` : `${SITE_URL}/`;
   return {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
-    url: homeUrl,
+    url: `${SITE_URL}/`,
     name: BRAND.name,
     alternateName: BRAND.alternateNames,
     description:
@@ -177,6 +177,7 @@ export function buildOrganizationJsonLd() {
     legalName: BRAND.legalName,
     alternateName: BRAND.alternateNames,
     url: `${SITE_URL}/`,
+    foundingDate: BRAND.foundingDate,
     logo: {
       '@type': 'ImageObject',
       '@id': `${SITE_URL}/#logo`,
@@ -194,9 +195,25 @@ export function buildOrganizationJsonLd() {
     },
     description:
       'Arsalynk (PT Sinergi Muda Arsa) is an integrated enterprise technology ecosystem providing custom ERP architecture, deep learning AI, smart IoT telemetry, scalable web development, and strategic digital transformation. Ekosistem solusi teknologi enterprise dan software house terkemuka di Indonesia.',
-    address: BRAND.addresses.map((addr) => ({
+    address: BRAND.addresses.map(({ geo: _geo, ...addr }) => ({
       '@type': 'PostalAddress',
       ...addr,
+    })),
+    location: BRAND.addresses.map((addr) => ({
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: addr.streetAddress,
+        addressLocality: addr.addressLocality,
+        addressRegion: addr.addressRegion,
+        postalCode: addr.postalCode,
+        addressCountry: addr.addressCountry,
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: addr.geo.latitude,
+        longitude: addr.geo.longitude,
+      },
     })),
     telephone: BRAND.phone,
     email: BRAND.email,
@@ -222,15 +239,28 @@ export function buildOrganizationJsonLd() {
         availableLanguage: ['Indonesian', 'English'],
       },
     ],
-    areaServed: {
-      '@type': 'Country',
-      name: 'Indonesia',
-    },
+    areaServed: [...BRAND.areaServed],
+    serviceType: [...BRAND.serviceType],
     knowsAbout: [...BRAND.knowsAbout],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Arsalynk Enterprise Technology Solutions',
+      itemListElement: SOLUTION_SERVICES.slice(0, 8).map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `${SITE_URL}/our-solution/${service.slug}#service`,
+          name: service.title,
+          description: service.description,
+          url: `${SITE_URL}/our-solution/${service.slug}`,
+          provider: { '@id': `${SITE_URL}/#organization` },
+        },
+      })),
+    },
     sameAs: [
       BRAND.social.instagram,
       BRAND.social.linkedin,
       BRAND.social.facebook,
-    ],
+    ].filter(Boolean),
   };
 }
