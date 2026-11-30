@@ -69,12 +69,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Core 6-Pack Sitelinks (Priority 0.9) ────────────────────────────────
     ...buildBilingualEntries('/our-solution', '2026-10-30', 0.9, 'weekly'),
     ...buildBilingualEntries('/about-us', '2026-10-30', 0.9, 'weekly'),
+    ...buildBilingualEntries('/insight-programs', '2026-10-30', 0.9, 'weekly'),
     ...buildBilingualEntries('/insight-programs/case-studies', '2026-10-30', 0.9, 'weekly'),
     ...buildBilingualEntries('/insight-programs/leadership-thoughts', '2026-10-30', 0.9, 'weekly'),
     ...buildBilingualEntries('/contact-us', '2026-10-30', 0.9, 'weekly'),
-
-    // ── Hub & Pillar Pages ──────────────────────────────────────────────────
-    ...buildBilingualEntries('/insight-programs', '2026-10-30', 0.85, 'weekly'),
 
     // ── Sub-Pages About Us ─────────────────────────────────────────────────
     ...buildBilingualEntries('/about-us/corporate-profile', '2026-09-15', 0.8, 'monthly'),

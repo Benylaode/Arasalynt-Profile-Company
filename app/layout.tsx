@@ -36,6 +36,8 @@ export async function generateMetadata(): Promise<Metadata> {
     ? 'Arsalynk menghadirkan solusi teknologi enterprise terintegrasi: arsitektur ERP kustom, infrastruktur deep learning, telemetri smart IoT, dan rekayasa digital berskala tinggi.'
     : 'Arsalynk delivers integrated enterprise technology solutions: custom ERP architecture, deep learning infrastructure, smart IoT telemetry, and digital engineering. Solusi teknologi enterprise dan software house di Indonesia.';
 
+  const alternates = buildLocalizedAlternates('/', locale);
+
   return {
     metadataBase: new URL(SITE_URL),
     title: {
@@ -93,7 +95,7 @@ export async function generateMetadata(): Promise<Metadata> {
         'max-snippet': -1,
       },
     },
-    alternates: buildLocalizedAlternates('/', locale),
+    alternates,
     appleWebApp: {
       capable: true,
       title: 'Arsalynk',
@@ -126,7 +128,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: isId ? 'id_ID' : 'en_US',
       alternateLocale: isId ? 'en_US' : 'id_ID',
       siteName: SITE_NAME,
-      url: isId ? '/id' : '/',
+      url: alternates.canonical,
       title: defaultTitle,
       description: isId ? description : SITE_DESCRIPTION,
       images: [

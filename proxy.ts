@@ -54,7 +54,7 @@ export function proxy(request: NextRequest) {
   const queryLang = searchParams.get('lang')?.toLowerCase();
   const userAgent = request.headers.get('user-agent') || '';
   const isSearchCrawler =
-    /googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|applebot|adsbot-google/i.test(
+    /googlebot|google-inspectiontool|googleother|storebot-google|apis-google|mediapartners-google|feedfetcher-google|bingbot|bingpreview|msnbot|yandex|baiduspider|duckduckbot|slurp|applebot|adsbot-google|facebookexternalhit|linkedinbot|twitterbot/i.test(
       userAgent
     );
 
