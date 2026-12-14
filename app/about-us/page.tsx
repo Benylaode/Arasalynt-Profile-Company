@@ -160,7 +160,7 @@ export default function AboutUsPage() {
           </nav>
 
           <h1 className="mt-5 font-heading text-[clamp(52px,5vw,96px)] font-medium leading-none tracking-[-0.02em] text-[#F7F7F7]">
-            {isId ? 'Tentang Arsalynk' : 'About Arsalynk'}
+            {isId ? 'Tentang Kami' : 'About Us'}
           </h1>
 
           <p className="mt-6 max-w-[650px] font-body text-[clamp(14px,1.042vw,20px)] font-light leading-[1.6] tracking-[0.02em] text-white/95">

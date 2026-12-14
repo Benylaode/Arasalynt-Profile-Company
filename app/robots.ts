@@ -8,23 +8,28 @@ import { SITE_URL } from '@/lib/constants';
  * agar tidak diindeks di hasil pencarian Google/mesin pencari lainnya.
  */
 export default function robots(): MetadataRoute.Robots {
+  const disallowPaths = [
+    '/api/*',
+    '/admin/',
+    '/crm',
+    '/crm/',
+    '/portal',
+    '/portal/',
+    '/feedback',
+    '/feedback/',
+  ];
+
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: [
-          '/api/',
-          '/admin/',
-          '/crm',
-          '/crm/',
-          '/portal',
-          '/portal/',
-          '/feedback',
-          '/feedback/',
-          '/profile',
-          '/profile/',
-        ],
+        disallow: disallowPaths,
+      },
+      {
+        userAgent: 'Googlebot',
+        allow: '/',
+        disallow: disallowPaths,
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

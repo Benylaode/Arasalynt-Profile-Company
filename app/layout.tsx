@@ -96,6 +96,7 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     alternates,
+    manifest: '/manifest.webmanifest',
     appleWebApp: {
       capable: true,
       title: 'Arsalynk',

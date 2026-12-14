@@ -81,14 +81,17 @@ export default async function LeadershipThoughtDetailPage({
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Article',
-        '@id': `${canonicalUrl}#article`,
+        '@type': 'BlogPosting',
+        '@id': `${canonicalUrl}#blogposting`,
         headline: article.title,
         description: article.description,
         image: `${SITE_URL}${article.coverImage}`,
         datePublished: publishedDate,
         dateModified: modifiedDate,
         mainEntityOfPage: canonicalUrl,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
         author: {
           '@type': 'Person',
           name: article.author || SITE_NAME,

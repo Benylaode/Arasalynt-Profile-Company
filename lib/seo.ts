@@ -13,37 +13,37 @@ export const SITE_NAVIGATION_ITEMS_EN = [
     name: 'Our Solution',
     href: '/our-solution',
     description:
-      'Integrated enterprise ERP, smart IoT systems, AI data intelligence, and custom digital software development.',
+      'Integrated enterprise ERP architecture, smart IoT telemetry, AI data intelligence, and custom software engineering.',
   },
   {
     name: 'About Us',
     href: '/about-us',
     description:
-      'Corporate profile, executive leadership, and unified ecosystem philosophy of Arsalynk.',
+      'Discover Arsalynk corporate profile, executive leadership team, and our unified enterprise technology ecosystem philosophy.',
   },
   {
     name: 'Insight & Programs',
     href: '/insight-programs',
     description:
-      'Strategic insights, case study implementations, and technology leadership thoughts.',
+      'Explore strategic insights, enterprise implementation case studies, and executive technology leadership thoughts.',
   },
   {
     name: 'Case Studies',
     href: '/insight-programs/case-studies',
     description:
-      'Enterprise implementations: MarkaSuite ERP, MarkaPlus AI, MyBOS fleet IoT, AdsVar, and Craftivation.',
+      'Real-world enterprise implementations: MarkaSuite ERP, MarkaPlus AI, MyBOS fleet IoT, AdsVar, and Craftivation.',
   },
   {
     name: 'Leadership Thoughts',
     href: '/insight-programs/leadership-thoughts',
     description:
-      'Executive perspectives on digital architecture, data integration, and enterprise governance.',
+      'Executive perspectives on digital workflow architecture, enterprise data integration, and organizational governance.',
   },
   {
     name: 'Contact Us',
     href: '/contact-us',
     description:
-      'Consult enterprise digital transformation and custom software engineering with Arsalynk architects.',
+      'Consult your enterprise digital transformation, custom ERP, and software engineering needs with Arsalynk architects.',
   },
 ];
 
@@ -52,37 +52,37 @@ export const SITE_NAVIGATION_ITEMS_ID = [
     name: 'Solusi Kami',
     href: '/id/our-solution',
     description:
-      'Layanan ERP, IoT, data intelligence, dan solusi digital enterprise terintegrasi Arsalynk.',
+      'Layanan arsitektur ERP kustom, sistem smart IoT, inteligensi data AI, dan pengembangan perangkat lunak enterprise.',
   },
   {
     name: 'Tentang Kami',
     href: '/id/about-us',
     description:
-      'Mengenal profil perusahaan, visi, jajaran kepemimpinan, dan ekosistem bisnis teknologi Arsalynk.',
+      'Mengenal profil korporat, visi misi, jajaran kepemimpinan eksekutif, dan filosofi ekosistem teknologi Arsalynk.',
   },
   {
     name: 'Wawasan & Program',
     href: '/id/insight-programs',
     description:
-      'Pusat wawasan, studi kasus implementasi proyek, dan pemikiran kepemimpinan teknologi enterprise.',
+      'Pusat wawasan strategis, studi kasus implementasi proyek, dan pemikiran kepemimpinan teknologi enterprise kami.',
   },
   {
     name: 'Studi Kasus',
     href: '/id/insight-programs/case-studies',
     description:
-      'Studi kasus implementasi: MarkaSuite ERP, MarkaPlus AI, MyBOS fleet IoT, AdsVar, dan Craftivation.',
+      'Dokumentasi studi kasus implementasi nyata: MarkaSuite ERP, MarkaPlus AI, MyBOS fleet IoT, dan platform digital.',
   },
   {
-    name: 'Artikel Kepemimpinan',
+    name: 'Pemikiran Kepemimpinan',
     href: '/id/insight-programs/leadership-thoughts',
     description:
-      'Pandangan kepemimpinan tentang arsitektur alur kerja, integrasi data, dan tata kelola organisasi.',
+      'Pandangan eksekutif tentang arsitektur alur kerja digital, integrasi data AI, dan tata kelola sistem enterprise.',
   },
   {
     name: 'Hubungi Kami',
     href: '/id/contact-us',
     description:
-      'Konsultasikan kebutuhan transformasi digital dan arsitektur sistem enterprise Anda bersama Arsalynk.',
+      'Konsultasikan kebutuhan transformasi digital, ERP kustom, dan rekayasa perangkat lunak bersama arsitek Arsalynk.',
   },
 ];
 
@@ -148,14 +148,6 @@ export function buildWebSiteJsonLd(locale?: Locale) {
     publisher: { '@id': `${SITE_URL}/#organization` },
     about: { '@id': `${SITE_URL}/#organization` },
     inLanguage: locale === 'id' ? ['id-ID', 'en-US'] : ['en-US', 'id-ID'],
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${SITE_URL}/insight-programs/case-studies?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
     hasPart: items.map((item) => ({
       '@type': 'WebPage',
       '@id': `${SITE_URL}${item.href}#webpage`,
@@ -171,13 +163,14 @@ export function buildWebSiteJsonLd(locale?: Locale) {
  */
 export function buildOrganizationJsonLd() {
   return {
-    '@type': ['Organization', 'Corporation'],
+    '@type': ['Organization', 'Corporation', 'LocalBusiness'],
     '@id': `${SITE_URL}/#organization`,
     name: BRAND.name,
     legalName: BRAND.legalName,
     alternateName: BRAND.alternateNames,
     url: `${SITE_URL}/`,
     foundingDate: BRAND.foundingDate,
+    hasMap: BRAND.addresses[0].hasMap,
     logo: {
       '@type': 'ImageObject',
       '@id': `${SITE_URL}/#logo`,
@@ -195,12 +188,18 @@ export function buildOrganizationJsonLd() {
     },
     description:
       'Arsalynk (PT Sinergi Muda Arsa) is an integrated enterprise technology ecosystem providing custom ERP architecture, deep learning AI, smart IoT telemetry, scalable web development, and strategic digital transformation. Ekosistem solusi teknologi enterprise dan software house terkemuka di Indonesia.',
-    address: BRAND.addresses.map(({ geo: _geo, ...addr }) => ({
+    address: BRAND.addresses.map(({ geo: _geo, hasMap: _hasMap, ...addr }) => ({
       '@type': 'PostalAddress',
       ...addr,
     })),
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: BRAND.addresses[0].geo.latitude,
+      longitude: BRAND.addresses[0].geo.longitude,
+    },
     location: BRAND.addresses.map((addr) => ({
       '@type': 'Place',
+      hasMap: addr.hasMap,
       address: {
         '@type': 'PostalAddress',
         streetAddress: addr.streetAddress,
@@ -214,6 +213,12 @@ export function buildOrganizationJsonLd() {
         latitude: addr.geo.latitude,
         longitude: addr.geo.longitude,
       },
+    })),
+    member: BRAND.members.map((m) => ({
+      '@type': 'Person',
+      name: m.name,
+      jobTitle: m.jobTitle,
+      url: m.url,
     })),
     telephone: BRAND.phone,
     email: BRAND.email,
@@ -257,10 +262,6 @@ export function buildOrganizationJsonLd() {
         },
       })),
     },
-    sameAs: [
-      BRAND.social.instagram,
-      BRAND.social.linkedin,
-      BRAND.social.facebook,
-    ].filter(Boolean),
+    sameAs: [...BRAND.sameAs],
   };
 }

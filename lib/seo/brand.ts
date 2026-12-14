@@ -1,4 +1,5 @@
 import { SITE_URL } from '@/lib/constants';
+import { TEAM_MEMBERS } from '@/lib/team.data';
 
 export const BRAND = {
   name: 'Arsalynk',
@@ -15,12 +16,18 @@ export const BRAND = {
   foundingDate: '2024',
   areaServed: ['ID', 'Global'],
   logo: `${SITE_URL}/images/logos/arsalynk-mark-512.png`,
+  favicon: `${SITE_URL}/favicon.ico`,
   heroImage: `${SITE_URL}/images/about-us/corporate-profile-hero.webp`,
   social: {
     instagram: 'https://www.instagram.com/arsalynk',
     linkedin: 'https://www.linkedin.com/company/arsalynk-group/',
     facebook: 'https://www.facebook.com/share/1bbYtBuoUd/',
   },
+  sameAs: [
+    'https://www.instagram.com/arsalynk',
+    'https://www.linkedin.com/company/arsalynk-group/',
+    'https://www.facebook.com/share/1bbYtBuoUd/',
+  ],
   addresses: [
     {
       streetAddress:
@@ -29,6 +36,8 @@ export const BRAND = {
       addressRegion: 'DKI Jakarta',
       postalCode: '12950',
       addressCountry: 'ID',
+      hasMap:
+        'https://www.google.com/maps/search/?api=1&query=Menara+Rajawali+Mega+Kuningan+Jakarta',
       geo: {
         latitude: -6.2269,
         longitude: 106.8266,
@@ -41,12 +50,19 @@ export const BRAND = {
       addressRegion: 'Jawa Tengah',
       postalCode: '50133',
       addressCountry: 'ID',
+      hasMap:
+        'https://www.google.com/maps/search/?api=1&query=MG+Setos+Semarang+Indonesia',
       geo: {
         latitude: -6.9806,
         longitude: 110.4227,
       },
     },
   ],
+  members: TEAM_MEMBERS.map((member) => ({
+    name: member.name,
+    jobTitle: member.role,
+    url: `${SITE_URL}/profile/${member.slug}`,
+  })),
   serviceType: [
     'Enterprise Resource Planning (ERP)',
     'Custom Software Engineering',

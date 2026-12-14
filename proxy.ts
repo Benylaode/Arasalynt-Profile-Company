@@ -11,6 +11,13 @@ import {
 
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
+  const host = (request.headers.get('host') || '').split(':')[0].toLowerCase();
+
+  // Enforce canonical host in production (block *.vercel.app & non-www from indexing)
+  if (host === 'arsalynk.com' || host.endsWith('.vercel.app')) {
+    const canonicalTarget = new URL(`https://www.arsalynk.com${pathname}${request.nextUrl.search}`);
+    return NextResponse.redirect(canonicalTarget, 308);
+  }
 
   // Skip internal Next.js routes, API routes, and static files
   if (
