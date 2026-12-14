@@ -495,25 +495,19 @@ function SimpleDropdown({
   const isOpen = activeDropdown === id;
 
   return (
-    <div className="relative flex h-full items-center">
-      <button
-        type="button"
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setActiveDropdown(isOpen ? null : id);
-        }}
-        aria-expanded={isOpen}
+    <div className="relative flex h-full items-center gap-[4px]">
+      <Link
+        href={href}
+        onClick={() => setActiveDropdown(null)}
+        aria-current={active ? 'page' : undefined}
         className={`
           relative
           flex h-full items-center
-          gap-[5px]
-          border-0 bg-transparent
           whitespace-nowrap
           text-[13px]
           font-normal
           leading-none
-          cursor-pointer
+          no-underline
           transition-colors duration-200
           hover:text-[#1A3E9E]
           focus-visible:outline-none
@@ -524,7 +518,30 @@ function SimpleDropdown({
         `}
       >
         {label}
+        <ActiveIndicator active={active} />
+      </Link>
 
+      <button
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setActiveDropdown(isOpen ? null : id);
+        }}
+        aria-label={`Toggle ${label} menu`}
+        aria-expanded={isOpen}
+        className={`
+          flex h-[24px] w-[20px] items-center justify-center
+          border-0 bg-transparent
+          cursor-pointer
+          transition-colors duration-200
+          hover:text-[#1A3E9E]
+          focus-visible:outline-none
+          focus-visible:ring-2
+          focus-visible:ring-[#E6FF2A]
+          ${overlay ? 'text-[#F7F7F7]' : 'text-[#101010]'}
+        `}
+      >
         <ChevronDown
           className={`
             shrink-0
@@ -532,8 +549,6 @@ function SimpleDropdown({
             ${isOpen ? 'rotate-180' : ''}
           `}
         />
-
-        <ActiveIndicator active={active} />
       </button>
 
       <DropdownCardModal
@@ -598,25 +613,19 @@ function BusinessDropdown({
   const isOpen = activeDropdown === 'business';
 
   return (
-    <div className="relative flex h-full items-center">
-      <button
-        type="button"
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setActiveDropdown(isOpen ? null : 'business');
-        }}
-        aria-expanded={isOpen}
+    <div className="relative flex h-full items-center gap-[4px]">
+      <Link
+        href="/our-solution"
+        onClick={() => setActiveDropdown(null)}
+        aria-current={active ? 'page' : undefined}
         className={`
           relative
           flex h-full items-center
-          gap-[5px]
-          border-0 bg-transparent
           whitespace-nowrap
           text-[13px]
           font-normal
           leading-none
-          cursor-pointer
+          no-underline
           transition-colors duration-200
           hover:text-[#1A3E9E]
           focus-visible:outline-none
@@ -627,7 +636,30 @@ function BusinessDropdown({
         `}
       >
         {label}
+        <ActiveIndicator active={active} />
+      </Link>
 
+      <button
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setActiveDropdown(isOpen ? null : 'business');
+        }}
+        aria-label={`Toggle ${label} menu`}
+        aria-expanded={isOpen}
+        className={`
+          flex h-[24px] w-[20px] items-center justify-center
+          border-0 bg-transparent
+          cursor-pointer
+          transition-colors duration-200
+          hover:text-[#1A3E9E]
+          focus-visible:outline-none
+          focus-visible:ring-2
+          focus-visible:ring-[#E6FF2A]
+          ${overlay ? 'text-[#F7F7F7]' : 'text-[#101010]'}
+        `}
+      >
         <ChevronDown
           className={`
             shrink-0
@@ -635,8 +667,6 @@ function BusinessDropdown({
             ${isOpen ? 'rotate-180' : ''}
           `}
         />
-
-        <ActiveIndicator active={active} />
       </button>
 
       <DropdownCardModal
@@ -867,7 +897,7 @@ export default function Navbar() {
   const insightLinks = useMemo<NavItem[]>(
     () => [
       {
-        name: isId ? 'Artikel' : 'Leadership Thoughts',
+        name: isId ? 'Pemikiran Kepemimpinan' : 'Leadership Thoughts',
         href: '/insight-programs/leadership-thoughts',
       },
       {

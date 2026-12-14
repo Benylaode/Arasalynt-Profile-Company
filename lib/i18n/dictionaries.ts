@@ -40,7 +40,7 @@ export const DICTIONARIES = {
           'How Arsalynk unifies Enterprise Systems, IoT, Data & AI, and Web Engineering into a single operational nervous system.',
       },
       ourSolution: {
-        title: 'Our Solution | Arsalynk',
+        title: 'Our Solution',
         description:
           'Explore Arsalynk enterprise technology solutions across Enterprise Systems, IoT & Connected Systems, Data & AI, and Web Development.',
       },
@@ -1339,7 +1339,7 @@ export const DICTIONARIES = {
           'Bagaimana Arsalynk menyatukan Enterprise System, IoT, Data & AI, serta Web Engineering ke dalam satu sistem saraf operasional terpadu.',
       },
       ourSolution: {
-        title: 'Solusi Kami | Arsalynk',
+        title: 'Solusi Kami',
         description:
           'Jelajahi solusi teknologi enterprise Arsalynk mencakup Enterprise System, IoT & Connected Systems, Data & AI, serta Web Development.',
       },
@@ -2003,7 +2003,7 @@ export const DICTIONARIES = {
       caseStudyDetailContinueExploring: 'LANJUTKAN MENJELAJAH',
       caseStudyDetailOtherCaseStudies: 'Studi Kasus Lainnya',
       caseStudyDetailViewAll: 'Lihat Semua Studi Kasus',
-      leadershipThoughtsHeroTitle: 'Artikel',
+      leadershipThoughtsHeroTitle: 'Pemikiran Kepemimpinan',
       leadershipThoughtsHeroDescription:
         'Perspektif strategis, catatan arsitektur, dan pandangan dari jajaran eksekutif serta engineer utama Arsalynk.',
       leadershipThoughtsFeaturedEyebrow: 'PERSPEKTIF UNGGULAN',

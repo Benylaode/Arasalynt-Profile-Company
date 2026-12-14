@@ -5,6 +5,7 @@ import {
   CASE_STUDIES_DUMMY_DATA,
   LEADERSHIP_THOUGHTS_DUMMY_DATA,
 } from '@/lib/db/dummy';
+import { getAllLeadershipThoughtTags } from '@/lib/seo/tags';
 
 const SOLUTION_DATES: Record<string, string> = {
   'enterprise-solution': '2026-10-26',
@@ -87,16 +88,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Kontak & Legal ─────────────────────────────────────────────────────
     ...buildBilingualEntries('/privacy-policy', '2026-01-15', 0.5, 'yearly'),
 
-    // ── Halaman Dinamis: Case Studies ──────────────────────────────────────
+    // ── Halaman Dinamis: Case Studies (Priority 0.7) ───────────────────────
     ...Array.from(caseStudyDateMap.entries()).flatMap(([slug, date]) =>
-      buildBilingualEntries(`/insight-programs/case-studies/${slug}`, date)
+      buildBilingualEntries(`/insight-programs/case-studies/${slug}`, date, 0.7, 'monthly')
     ),
 
-    // ── Halaman Dinamis: Leadership Thoughts ───────────────────────────────
+    // ── Halaman Dinamis: Leadership Thoughts (Priority 0.6) ────────────────
     ...LEADERSHIP_THOUGHTS_DUMMY_DATA.flatMap((article) =>
       buildBilingualEntries(
         `/insight-programs/leadership-thoughts/${article.slug}`,
-        article.datePublished
+        article.datePublished,
+        0.6,
+        'monthly'
+      )
+    ),
+
+    // ── Topic Cluster Tags (Priority 0.5) ──────────────────────────────────
+    ...getAllLeadershipThoughtTags().flatMap(({ slug }) =>
+      buildBilingualEntries(
+        `/insight-programs/leadership-thoughts/tag/${slug}`,
+        '2026-11-04',
+        0.5,
+        'weekly'
       )
     ),
   ];

@@ -13,13 +13,24 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      // ── P0: Canonical Host Redirect (arsalynk.com -> www.arsalynk.com) ──
+      // ── P0: Canonical Host Redirect (arsalynk.com & *.vercel.app -> www.arsalynk.com) ──
       {
         source: '/:path*',
         has: [
           {
             type: 'host',
             value: 'arsalynk.com',
+          },
+        ],
+        destination: 'https://www.arsalynk.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: '(?<subdomain>.*)\\.vercel\\.app',
           },
         ],
         destination: 'https://www.arsalynk.com/:path*',

@@ -103,7 +103,7 @@ export default function Footer() {
   const isId = locale === 'id';
 
   const aboutLinks = [
-    { name: isId ? 'Tentang Arsalynk' : 'About Arsalynk', href: '/about-us' },
+    { name: isId ? 'Tentang Kami' : 'About Us', href: '/about-us' },
     { name: isId ? 'Profil Perusahaan' : 'Corporate Profile', href: '/about-us/corporate-profile' },
     { name: isId ? 'Prinsip Kepemimpinan' : 'Company Leadership', href: '/about-us/company-leadership' },
     { name: isId ? 'Filosofi Ekosistem' : 'Ecosystem Philosophy', href: '/about-us/ecosystem-philosophy' },
@@ -130,7 +130,7 @@ export default function Footer() {
 
   const insightLinks = [
     { name: isId ? 'Studi Kasus' : 'Case Studies', href: '/insight-programs/case-studies' },
-    { name: isId ? 'Artikel' : 'Leadership Thoughts', href: '/insight-programs/leadership-thoughts' },
+    { name: isId ? 'Pemikiran Kepemimpinan' : 'Leadership Thoughts', href: '/insight-programs/leadership-thoughts' },
   ];
 
   return (
@@ -199,7 +199,7 @@ export default function Footer() {
             {/* Column 3: INSIGHTS & OFFICE */}
             <div className="flex flex-col gap-7">
               <div className="flex flex-col gap-3.5">
-                <FooterTitle href="/insight-programs">{isId ? 'WAWASAN' : 'INSIGHTS'}</FooterTitle>
+                <FooterTitle href="/insight-programs">{isId ? 'WAWASAN & PROGRAM' : 'INSIGHT & PROGRAMS'}</FooterTitle>
                 <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                   {insightLinks.map((link) => (
                     <li key={link.href}>

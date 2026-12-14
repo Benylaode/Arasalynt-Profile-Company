@@ -149,9 +149,30 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   },
 ];
 
-/* ─── Metadata ─── */
+/* ─── Metadata & Canonical URL Guard ─── */
+
+const PRODUCTION_SITE_URL = 'https://www.arsalynk.com';
+
+export function resolveCanonicalSiteUrl(rawUrl?: string): string {
+  if (!rawUrl) return PRODUCTION_SITE_URL;
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host.endsWith('.vercel.app') ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === 'arsalynk.com'
+    ) {
+      return PRODUCTION_SITE_URL;
+    }
+    return `https://${host}`;
+  } catch {
+    return PRODUCTION_SITE_URL;
+  }
+}
 
 export const SITE_NAME = 'Arsalynk';
 export const SITE_DESCRIPTION =
   'Arsalynk delivers integrated enterprise technology solutions: custom ERP architecture, deep learning AI, smart IoT device integration, and scalable digital web applications.';
-export const SITE_URL = 'https://www.arsalynk.com';
+export const SITE_URL = resolveCanonicalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);

@@ -6,18 +6,7 @@ import {
   CASE_STUDIES_DUMMY_DATA,
   LEADERSHIP_THOUGHTS_DUMMY_DATA,
 } from '@/lib/db/dummy';
-
-const WORK_SLUGS = [
-  'sinau-print-erp',
-  'artic-complex-web',
-  'myboss-iot-system',
-  'altatic-analytic',
-  'web-media-profile',
-  'kajian-kelayakan-gik',
-  'panduan-perubahan-perilaku-stunting',
-  'desain-pelatihan-wasit-semarang',
-  'video-portret-padel-arena',
-];
+import { getAllLeadershipThoughtTags } from '@/lib/seo/tags';
 
 function getAllCanonicalUrls(): string[] {
   const urls: string[] = [
@@ -37,8 +26,9 @@ function getAllCanonicalUrls(): string[] {
     ...LEADERSHIP_THOUGHTS_DUMMY_DATA.map(
       (t) => `${SITE_URL}/insight-programs/leadership-thoughts/${t.slug}`
     ),
-    `${SITE_URL}/our-works`,
-    ...WORK_SLUGS.map((slug) => `${SITE_URL}/our-works/${slug}`),
+    ...getAllLeadershipThoughtTags().map(
+      (tag) => `${SITE_URL}/insight-programs/leadership-thoughts/tag/${tag.slug}`
+    ),
     `${SITE_URL}/contact-us`,
     `${SITE_URL}/privacy-policy`,
   ];
